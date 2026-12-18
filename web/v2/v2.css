@@ -1347,3 +1347,22 @@ html[data-x2t="light"] .stext{color:#5A6B80}html[data-x2t="light"] .stext b{colo
 /* long balances ($100k+, $1M+) shrink so they never run into Ask Jump */
 .pt2bw .pt2b{min-width:0;white-space:nowrap}
 @media (max-width:900px){html:root body .pt2b.lg.lg.lg{font-size:31px!important;line-height:38px!important}html:root body .pt2b.lg.lg.lg small{font-size:18px!important}html:root body .pt2b.xl.xl.xl{font-size:25px!important;line-height:32px!important}html:root body .pt2b.xl.xl.xl small{font-size:15px!important}}
+
+/* Dec 18 polish: setup badge on Today gainer rows sits on the ticker line and uses the open space above the sparkline */
+@media (max-width:480px){.row.tgr .nm{overflow:visible}.row.tgr .nm b{white-space:nowrap;position:relative;z-index:2}.row.tgr .tgsp{align-self:flex-end;margin-bottom:8px}html body .row.tgr .nm b .stg{max-width:none!important;overflow:visible!important}.row.tgr .tl{align-self:center}}
+/* long company names end in an ellipsis instead of being cut mid-word */
+html body .nm small{text-overflow:ellipsis!important}
+/* Portfolio stat tiles: big numbers shrink to fit the tile */
+.card.ctr{container-type:inline-size;min-width:0}html body .ctr .ctrb b,html body .ctr .ctrb .up,html body .ctr .ctrb .dn{font-size:clamp(18px,14.5cqi,30px)!important;line-height:1.15!important;white-space:nowrap}
+/* Watchlist sort tabs: room around "Biggest move" */
+.seg.wsg span{flex:1 1 auto;padding:0 10px}.seg.wsg span:first-child{flex-grow:1.3}
+/* Dec 18 polish: light mode Ask Jump chip readable; balance never runs into it */
+.pt2bw .ajbtn{margin-left:auto}
+html[data-x2t="light"] body .pt2bw .ajbtn,html[data-x2t="light"] body .ajbtn{color:#1F5FB8!important;background:rgba(31,95,184,.08)!important;border:1px solid rgba(31,95,184,.28)!important;box-shadow:none!important}
+html[data-x2t="light"] body .ajbtn .ajchip{color:#1F5FB8!important}
+@media (max-width:900px){html[data-x2t="light"]:root body .pt2b.lg.lg.lg{font-size:23px!important;line-height:30px!important}html[data-x2t="light"]:root body .pt2b.lg.lg.lg small{font-size:15px!important}html[data-x2t="light"]:root body .pt2b.xl.xl.xl{font-size:19px!important;line-height:26px!important}html[data-x2t="light"]:root body .pt2b.xl.xl.xl small{font-size:13px!important}}
+/* light mode stock header: same layout as dark (logo, name, Ask Jump on the right, price below) */
+html[data-x2t="light"] body .sth{grid-template-columns:auto 1fr auto!important;grid-template-areas:"l n a" "q q q"!important;column-gap:12px!important}
+html[data-x2t="light"] body .sth>.ajbtn{grid-area:a!important;align-self:center!important;justify-self:end!important;margin:0!important}
+html[data-x2t="light"] body .sth>.nm{text-align:left!important}
+html[data-x2t="light"]:root body .pglass.pglass.pglass.pt2 .pt2bw .ajbtn.ajbtn,html[data-x2t="light"]:root body .pglass.pglass.pglass.pt2 .pt2bw .ajbtn.ajbtn *{color:#1F5FB8!important}

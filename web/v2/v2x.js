@@ -88,7 +88,7 @@
   X.legBox = legBox;
   function chart(b, opt) {
     opt = opt || {}; if (!b || b.length < 2) return '<div class="xch empty">' + (opt.msg || 'No chart data') + '</div>' + (opt.leg ? legBox([], 1) : '');
-    const W = 358, H = opt.h || 170, pad = 4; const c = b.map((x) => x.c); const ov = (opt.lines || []).filter((l) => l.v && l.v.some((x) => x != null));
+    const W = Math.max(300, Math.min(1400, Math.round(X._xw || 358))), H = Math.round((opt.h || 170) * Math.min(1.6, Math.sqrt(W / 358))), pad = 4; if (!X._xwq) { X._xwq = 1; setTimeout(() => { X._xwq = 0; const e = D.querySelector('svg.xch'); if (!e) return; const w = Math.round(e.getBoundingClientRect().width); if (w > 200 && Math.abs(w - (X._xw || 358)) > 16) { X._xw = w; if (V() && V().render) V().render(); } }, 60); } /* draw at the real width so labels stay 13px on iPad and desktop */ const c = b.map((x) => x.c); const ov = (opt.lines || []).filter((l) => l.v && l.v.some((x) => x != null));
     const all = c.concat(...ov.map((l) => l.v.filter((x) => x != null))); let mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
     const sp = (mx - mn) || Math.abs(mx) * 0.01 || 1; // a level just outside the price range is still drawn (scale widens a little); far ones are only listed
     const lv = (opt.lv || []).filter((l) => l.v != null && isFinite(l.v)).map((l) => Object.assign({}, l, { off: l.v < mn - sp * 0.15 ? -1 : l.v > mx + sp * 0.15 ? 1 : 0 }));
@@ -223,7 +223,7 @@
     const srt = { move: (a, b) => Math.abs(pc(b)) - Math.abs(pc(a)), up: (a, b) => pc(b) - pc(a), down: (a, b) => pc(a) - pc(b), az: (a, b) => (a.s < b.s ? -1 : 1) }[st.wsort] || null;
     function pc(r) { return r.q && isFinite(r.q.pct) ? r.q.pct : 0; }
     const rows = srt ? Q.slice().sort(srt) : Q;
-    const seg = '<div class="seg" style="margin-top:12px">' + [['move', 'Biggest move'], ['up', 'Gainers'], ['down', 'Losers'], ['az', 'A–Z']].map((x) => '<span class="' + (st.wsort === x[0] ? 'on' : '') + '" data-wsort="' + x[0] + '" role="button">' + x[1] + '</span>').join('') + '</div>';
+    const seg = '<div class="seg wsg" style="margin-top:12px">' + [['move', 'Biggest move'], ['up', 'Gainers'], ['down', 'Losers'], ['az', 'A–Z']].map((x) => '<span class="' + (st.wsort === x[0] ? 'on' : '') + '" data-wsort="' + x[0] + '" role="button">' + x[1] + '</span>').join('') + '</div>';
     return wrap(V().topbar() + V().head('Watchlist') + add + '<div style="margin-top:12px">' + sum + '</div>' + seg +
       '<div style="margin-top:12px">' + V().rowsBox(rows.map((r) => wRow(r.s)).join('')) + '</div>' + (RO ? note('This list follows its portfolio automatically.') : AL.src === 'webull' ? note('Changes here update this list in Webull too.') : ''));
   }
